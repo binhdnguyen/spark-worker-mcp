@@ -1,0 +1,10 @@
+[project]
+name = "spark-worker-mcp"
+version = "0.1.0"
+description = "File-aware stdio MCP worker server for offloading coding tasks to a local DGX Spark OpenAI-compatible endpoint"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0,<3.0",
+    "httpx>=0.28",
+]
