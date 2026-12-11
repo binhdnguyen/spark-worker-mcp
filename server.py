@@ -15,8 +15,8 @@ from typing import Any
 import httpx
 from mcp.server.mcpserver import MCPServer
 
-SPARK_BASE_URL = os.environ.get("SPARK_BASE_URL", "http://192.168.1.12:8888/v1").rstrip("/")
-SPARK_FALLBACK_URL = os.environ.get("SPARK_FALLBACK_URL", "http://127.0.0.1:8879/v1").rstrip("/")
+SPARK_BASE_URL = os.environ.get("SPARK_BASE_URL", "http://127.0.0.1:8888/v1").rstrip("/")
+SPARK_FALLBACK_URL = os.environ.get("SPARK_FALLBACK_URL", "").rstrip("/")
 SPARK_MODEL = os.environ.get("SPARK_MODEL", "auto").strip() or "auto"
 SPARK_API_KEY = os.environ.get("SPARK_API_KEY", "local").strip() or "local"
 SPARK_TIMEOUT_SECONDS = float(os.environ.get("SPARK_TIMEOUT_SECONDS", "300"))
@@ -40,8 +40,8 @@ OUTER_FENCE_RE = re.compile(r"^\s*```[a-zA-Z0-9_+-]*\r?\n(.*?)\r?\n```\s*$", re.
 mcp = MCPServer(
     name="spark-worker",
     instructions=(
-        "Local DGX Spark coding worker backed by the :8888 OpenAI-compatible endpoint "
-        "(with :8879 local-auto fallback). Pass file paths rather than pasting file contents. "
+        "Local coding worker backed by a configurable OpenAI-compatible endpoint. "
+        "Pass file paths rather than pasting file contents. "
         "Do NOT call spark-worker tools if your own active model is already a local DGX Spark model "
         "(local-auto, GLM-5.3-Flash*, custom:localauto, glm-local, local-broker, or anything routed "
         "to :8888/:8879) — write and edit files directly with native tools instead to avoid "
